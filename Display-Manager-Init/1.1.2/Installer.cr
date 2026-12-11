@@ -24,8 +24,6 @@ class Target < ISM::Software
     def deploy
         super
 
-        runChownCommand("root:root /usr/bin/startDM")
-        runChmodCommand("+x /usr/bin/startDM")
 
         if autoDeployServices
             runRcUpdateCommand("add display-manager default")
