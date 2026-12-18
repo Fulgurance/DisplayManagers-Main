@@ -2,6 +2,10 @@ FILES
     path: /etc/conf.d/display-manager
     description: Display service
     format: assignment
+    separator: =
+    comments:
+        #
+    quotation: double
     entries:
         keyword: CHECKVT
         description: Virtual terminal for the display manager

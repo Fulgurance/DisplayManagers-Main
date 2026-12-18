@@ -2,6 +2,12 @@ FILES
     path: /etc/sddm.conf
     description: Display manager
     format: ini
+    separator: =
+    comments:
+        #
+        ;
+    includes:
+        keyword: include
     entries:
         keyword: InputMethod
         section: General
