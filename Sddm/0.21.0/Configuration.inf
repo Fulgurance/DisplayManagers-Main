@@ -8,11 +8,65 @@ FILES
         description: Input method for the login screen
         type: string
 
+        keyword: DisplayServer
+        section: General
+        description: Display server
+        type: enumeration
+        values:
+            x11
+            x11-user
+            wayland
+
+        keyword: Numlock
+        section: General
+        description: Numlock
+        type: enumeration
+        values:
+            on
+            off
+            none
+
         keyword: Current
         section: Theme
         description: Theme used by the login screen
         type: string
         default: breeze
+
+        keyword: ThemeDir
+        section: Theme
+        description: Theme dir
+        type: directory
+
+        keyword: FacesDir
+        section: Theme
+        description: Faces dir
+        type: directory
+
+        keyword: CursorTheme
+        section: Theme
+        description: Cursor theme
+        type: string
+
+        keyword: CursorSize
+        section: Theme
+        description: Cursor size
+        type: string
+
+        keyword: Font
+        section: Theme
+        description: Font
+        type: string
+
+        keyword: EnableAvatars
+        section: Theme
+        description: Show user avatars on the login screen
+        type: boolean
+
+        keyword: DisableAvatarsThreshold
+        section: Theme
+        description: Disable avatars above this user count
+        type: integer
+        minimum: 0
 
         keyword: EnableHiDPI
         section: X11
@@ -20,8 +74,85 @@ FILES
         type: boolean
         default: true
 
+        keyword: SessionDir
+        section: X11
+        description: Session dir
+        type: list
+
+        keyword: SessionLogFile
+        section: X11
+        description: Session log file
+        type: string
+
         keyword: EnableHiDPI
         section: Wayland
         description: Enable high resolution scaling on Wayland
         type: boolean
         default: true
+
+        keyword: SessionDir
+        section: Wayland
+        description: Session dir
+        type: list
+
+        keyword: SessionLogFile
+        section: Wayland
+        description: Session log file
+        type: string
+
+        keyword: DefaultPath
+        section: Users
+        description: Default path
+        type: string
+
+        keyword: MinimumUid
+        section: Users
+        description: Lowest user ID shown on the login screen
+        type: integer
+        minimum: 0
+
+        keyword: MaximumUid
+        section: Users
+        description: Highest user ID shown on the login screen
+        type: integer
+        minimum: 0
+
+        keyword: HideUsers
+        section: Users
+        description: Users hidden from the login screen
+        type: list
+
+        keyword: HideShells
+        section: Users
+        description: Hide accounts using these login shells
+        type: list
+
+        keyword: RememberLastUser
+        section: Users
+        description: Select the most recent user
+        type: boolean
+
+        keyword: RememberLastSession
+        section: Users
+        description: Select the most recently used session
+        type: boolean
+
+        keyword: ReuseSession
+        section: Users
+        description: Return to an existing session when available
+        type: boolean
+
+        keyword: User
+        section: Autologin
+        description: Account used for automatic login
+        type: string
+
+        keyword: Session
+        section: Autologin
+        description: Session started automatically
+        type: string
+
+        keyword: Relogin
+        section: Autologin
+        description: Automatically log in again after logout
+        type: boolean
