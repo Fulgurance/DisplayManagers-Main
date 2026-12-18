@@ -1,0 +1,15 @@
+FILES
+    path: /etc/conf.d/display-manager
+    description: Display service
+    format: assignment
+    entries:
+        keyword: CHECKVT
+        description: Virtual terminal for the display manager
+        type: integer
+        default: 7
+        minimum: 1
+        maximum: 63
+
+        keyword: DISPLAYMANAGER
+        description: Display manager to launch
+        type: string

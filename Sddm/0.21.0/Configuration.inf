@@ -1,0 +1,27 @@
+FILES
+    path: /etc/sddm.conf
+    description: Display manager
+    format: ini
+    entries:
+        keyword: InputMethod
+        section: General
+        description: Input method for the login screen
+        type: string
+
+        keyword: Current
+        section: Theme
+        description: Theme used by the login screen
+        type: string
+        default: breeze
+
+        keyword: EnableHiDPI
+        section: X11
+        description: Enable high resolution scaling on X11
+        type: boolean
+        default: true
+
+        keyword: EnableHiDPI
+        section: Wayland
+        description: Enable high resolution scaling on Wayland
+        type: boolean
+        default: true
