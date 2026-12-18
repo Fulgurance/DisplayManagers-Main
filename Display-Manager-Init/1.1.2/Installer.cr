@@ -3,14 +3,14 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/bin")
 
         displayManagerData = <<-CODE
         CHECKVT=7
         DISPLAYMANAGER=""
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d/display-manager",displayManagerData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/display-manager",displayManagerData)
 
         prepareOpenrcServiceInstallation(   path:   "#{buildDirectoryPath}/Display-Manager-Setup-Init.d",
                                             name:   "display-manager-setup")
@@ -18,7 +18,7 @@ class Target < ISM::Software
                                             name:   "display-manager")
 
         copyFile(   "#{buildDirectoryPath}/startDM",
-                    "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/startDM")
+                    "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/startDM")
     end
 
     def deploy

@@ -33,9 +33,9 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc")
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
         sddmConfData = <<-CODE
@@ -48,10 +48,10 @@ class Target < ISM::Software
         [Wayland]
         EnableHiDPI=true
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/sddm.conf",sddmConfData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sddm.conf",sddmConfData)
 
         if option("Linux-Pam")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
 
             sddmData = <<-CODE
             auth     requisite      pam_nologin.so
@@ -68,7 +68,7 @@ class Target < ISM::Software
             session  include        system-session
             session  optional       pam_kwallet5.so auto_start
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/sddm",sddmData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sddm",sddmData)
 
             sddmAutologinData = <<-CODE
             auth     requisite      pam_nologin.so
@@ -85,7 +85,7 @@ class Target < ISM::Software
             session  include        system-session
             session  optional       pam_kwallet5.so auto_start
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/sddm-autologin",sddmAutologinData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sddm-autologin",sddmAutologinData)
 
             sddmGreeterData = <<-CODE
             auth     required       pam_env.so
@@ -96,27 +96,27 @@ class Target < ISM::Software
             session  required       pam_unix.so
             -session optional       pam_systemd.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/sddm-greeter",sddmGreeterData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sddm-greeter",sddmGreeterData)
         end
 
         makeLink(   target: "login",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/system-login",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-login",
                     type:   :symbolicLink)
 
         if !option("Breeze")
-            deleteDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/sddm/themes/breeze")
+            deleteDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/sddm/themes/breeze")
         end
 
         if !option("Elarun")
-            deleteDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/sddm/themes/elarun")
+            deleteDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/sddm/themes/elarun")
         end
 
         if !option("Maldives")
-            deleteDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/sddm/themes/maldives")
+            deleteDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/sddm/themes/maldives")
         end
 
         if !option("Maya")
-            deleteDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/share/sddm/themes/maya")
+            deleteDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/sddm/themes/maya")
         end
     end
 
