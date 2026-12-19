@@ -12,8 +12,3 @@ WEBSITE
     https://packages.gentoo.org/packages/gui-libs/display-manager-init
 DEPENDENCIES
         @InitSystems-Main:Openrc>=0.46.0
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

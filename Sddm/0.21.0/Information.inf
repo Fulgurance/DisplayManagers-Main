@@ -17,49 +17,33 @@ DEPENDENCIES
         @SystemUsers-Main:Sddm>=0.1.0
         @XorgBase-Main:Xorg-Server>=21.1.14
         @QtLibraries-Main:Qttools>=6.0.0 ~ <7.0.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Linux-Pam
     description: Enable linux-pam support
     active: true
     dependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.1
-    kernelDependencies:
 
     name: Systemd
     description: Enable systemd support
     dependencies:
         @InitSystems-Main:Systemd>=249.0.0
-    kernelDependencies:
 
     name: Elogind
     description: Enable elogind support
     active: true
     dependencies:
         @Utilities-Main:Elogind>=246.10.0
-    kernelDependencies:
 
     name: Breeze
     description: Enable breeze theme support
     active: true
-    dependencies:
-    kernelDependencies:
 
     name: Elarun
     description: Enable elarun theme support
-    dependencies:
-    kernelDependencies:
 
     name: Maldives
     description: Enable maldives theme support
-    dependencies:
-    kernelDependencies:
 
     name: Maya
     description: Enable maya theme support
-    dependencies:
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
