@@ -11,12 +11,12 @@ DESCRIPTION
 WEBSITE
     https://github.com/sddm/sddm
 DEPENDENCIES
-        @ProgrammingTools-Main:Cmake>=3.27.2
-        @QtLibraries-Main:Qtdeclarative>=5.0.0
-        @SystemGroups-Main:Sddm>=0.1.0
-        @SystemUsers-Main:Sddm>=0.1.0
-        @XorgBase-Main:Xorg-Server>=21.1.14
-        @QtLibraries-Main:Qttools>=6.0.0 ~ <7.0.0
+    @ProgrammingTools-Main:Cmake>=3.27.2
+    @QtLibraries-Main:Qtdeclarative>=5.0.0
+    @SystemGroups-Main:Sddm>=0.1.0
+    @SystemUsers-Main:Sddm>=0.1.0
+    @XorgBase-Main:Xorg-Server>=21.1.14
+    @QtLibraries-Main:Qttools>=6.0.0 ~ <7.0.0
 OPTIONS
     name: Linux-Pam
     description: Enable linux-pam support
