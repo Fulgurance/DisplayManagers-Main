@@ -14,29 +14,29 @@ class Target < ISM::Software
                                     -DDATA_INSTALL_DIR=/usr/share/sddm                                  \
                                     -DDBUS_CONFIG_FILENAME=sddm_org.freedesktop.DisplayManager.conf     \
                                     -DENABLE_JOURNALD=OFF                                               \
-                                    -DENABLE_PAM=#{option("Linux-Pam") ? "ON" : "OFF"}                  \
-                                    -DNO_SYSTEMD=#{option("Systemd") ? "ON" : "OFF"}                    \
-                                    -DUSE_ELOGIND=#{option("Elogind") ? "ON" : "OFF"}                   \
+                                    -DENABLE_PAM=#{option(name: "Linux-Pam") ? "ON" : "OFF"}                  \
+                                    -DNO_SYSTEMD=#{option(name: "Systemd") ? "ON" : "OFF"}                    \
+                                    -DUSE_ELOGIND=#{option(name: "Elogind") ? "ON" : "OFF"}                   \
                                     -DCMAKE_BUILD_TYPE=Release                                          \
                                     -DBUILD_WITH_QT6=ON                                                 \
                                     -DBUILD_TESTING=OFF                                                 \
                                     ..",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
     
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc")
+        createDirectory(path: "#{stagedPath}etc")
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
         sddmConfData = <<-CODE
         [General]
@@ -48,10 +48,10 @@ class Target < ISM::Software
         [Wayland]
         EnableHiDPI=true
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sddm.conf",sddmConfData)
+        writeFile(path: "#{stagedPath}etc/sddm.conf",data: sddmConfData)
 
-        if option("Linux-Pam")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
+        if option(name: "Linux-Pam")
+            createDirectory(path: "#{stagedPath}etc/pam.d")
 
             sddmData = <<-CODE
             auth     requisite      pam_nologin.so
@@ -68,7 +68,7 @@ class Target < ISM::Software
             session  include        system-session
             session  optional       pam_kwallet5.so auto_start
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sddm",sddmData)
+            writeFile(path: "#{stagedPath}etc/pam.d/sddm",data: sddmData)
 
             sddmAutologinData = <<-CODE
             auth     requisite      pam_nologin.so
@@ -85,7 +85,7 @@ class Target < ISM::Software
             session  include        system-session
             session  optional       pam_kwallet5.so auto_start
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sddm-autologin",sddmAutologinData)
+            writeFile(path: "#{stagedPath}etc/pam.d/sddm-autologin",data: sddmAutologinData)
 
             sddmGreeterData = <<-CODE
             auth     required       pam_env.so
@@ -96,27 +96,27 @@ class Target < ISM::Software
             session  required       pam_unix.so
             -session optional       pam_systemd.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sddm-greeter",sddmGreeterData)
+            writeFile(path: "#{stagedPath}etc/pam.d/sddm-greeter",data: sddmGreeterData)
         end
 
-        makeLink(   target: "login",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-login",
+        createSymlink(   target: "login",
+                    path:   "#{stagedPath}etc/pam.d/system-login",
                     type:   :symbolicLink)
 
-        if !option("Breeze")
-            deleteDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/sddm/themes/breeze")
+        if !option(name: "Breeze")
+            deleteDirectory(path: "#{stagedPath}usr/share/sddm/themes/breeze")
         end
 
-        if !option("Elarun")
-            deleteDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/sddm/themes/elarun")
+        if !option(name: "Elarun")
+            deleteDirectory(path: "#{stagedPath}usr/share/sddm/themes/elarun")
         end
 
-        if !option("Maldives")
-            deleteDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/sddm/themes/maldives")
+        if !option(name: "Maldives")
+            deleteDirectory(path: "#{stagedPath}usr/share/sddm/themes/maldives")
         end
 
-        if !option("Maya")
-            deleteDirectory("#{builtSoftwareDirectoryPath}#{rootPath}usr/share/sddm/themes/maya")
+        if !option(name: "Maya")
+            deleteDirectory(path: "#{stagedPath}usr/share/sddm/themes/maya")
         end
     end
 
