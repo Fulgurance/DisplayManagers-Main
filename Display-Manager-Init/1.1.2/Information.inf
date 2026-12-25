@@ -12,3 +12,14 @@ DEPENDENCIES
     @InitSystems-Main:Openrc>=0.46.0
 COMPONENTS
     name: DisplayManager
+SERVICES
+    name: display-manager-setup
+    stage: Default
+    activation: Manual
+    definitions:
+        Openrc: Build/Display-Manager-Setup-Init.d
+    name: display-manager
+    stage: Default
+    activation: Automatic
+    definitions:
+        Openrc: Build/Display-Manager-Init.d

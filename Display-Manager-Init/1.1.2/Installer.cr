@@ -1,5 +1,5 @@
 class Target < ISM::Software
-    
+
     def prepareInstallation
         super
 
@@ -12,22 +12,8 @@ class Target < ISM::Software
         CODE
         writeFile(path: "#{stagedPath}etc/conf.d/display-manager",data: displayManagerData)
 
-        prepareOpenrcServiceInstallation(   path:   "#{buildPath}/Display-Manager-Setup-Init.d",
-                                            name:   "display-manager-setup")
-        prepareOpenrcServiceInstallation(   path:   "#{buildPath}/Display-Manager-Init.d",
-                                            name:   "display-manager")
-
         copyFile(   path: "#{buildPath}/startDM",
                     targetPath: "#{stagedPath}usr/bin/startDM")
-    end
-
-    def deploy
-        super
-
-
-        if autoDeployServices
-            runRcUpdateCommand(arguments: "add display-manager default")
-        end
     end
 
 end
