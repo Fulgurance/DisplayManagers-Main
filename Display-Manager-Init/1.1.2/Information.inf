@@ -10,6 +10,8 @@ WEBSITE
     https://packages.gentoo.org/packages/gui-libs/display-manager-init
 DEPENDENCIES
     @InitSystems-Main:Openrc>=0.46.0
+BUILDDEPENDENCIES
+    @InitSystems-Main:Openrc>=0.46.0
 COMPONENTS
     name: DisplayManager
 SERVICES

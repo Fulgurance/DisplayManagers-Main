@@ -10,28 +10,44 @@ WEBSITE
     https://github.com/sddm/sddm
 DEPENDENCIES
     @XorgBase-Main:Libxcb>=1.16
-    @ProgrammingTools-Main:Cmake>=3.27.2
     @QtLibraries-Main:Qtdeclarative>=5.0.0
     @SystemGroups-Main:Sddm>=0.1.0
     @SystemUsers-Main:Sddm>=0.1.0
     @XorgBase-Main:Xorg-Server>=21.1.14
     @QtLibraries-Main:Qttools[6]>=6.0.0
+BUILDDEPENDENCIES
+    @XorgBase-Main:Libxcb>=1.16
+    @ProgrammingTools-Main:Cmake>=3.27.2
+    @QtLibraries-Main:Qtdeclarative>=5.0.0
+    @XorgBase-Main:Xorg-Server>=21.1.14
+    @QtLibraries-Main:Qttools[6]>=6.0.0
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Linux-Pam
     description: Enable linux-pam support
     active: true
     dependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.1
+    buildDependencies:
+        @SecuritySoftwares-Main:Linux-Pam>=1.5.1
 
     name: Systemd
     description: Enable systemd support
     dependencies:
+        @InitSystems-Main:Systemd>=249.0.0
+    buildDependencies:
         @InitSystems-Main:Systemd>=249.0.0
 
     name: Elogind
     description: Enable elogind support
     active: true
     dependencies:
+        @Utilities-Main:Elogind>=246.10.0
+    buildDependencies:
         @Utilities-Main:Elogind>=246.10.0
 
     name: Breeze
