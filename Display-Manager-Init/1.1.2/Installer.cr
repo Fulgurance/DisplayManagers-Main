@@ -12,7 +12,7 @@ class Target < ISM::Software
         CODE
         writeFile(path: "#{stagedPath}etc/conf.d/display-manager",data: displayManagerData)
 
-        copyFile(   path: "#{buildPath}/startDM",
+        copyFile(   path: "#{inSourceBuildPath}/startDM",
                     targetPath: "#{stagedPath}usr/bin/startDM")
     end
 
