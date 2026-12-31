@@ -64,3 +64,5 @@ OPTIONS
     description: Enable maya theme support
 COMPONENTS
     name: DisplayManager
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild
